@@ -148,7 +148,7 @@ async function detectSign() {
 // Delete previous letter if delete key is pressed
 document.addEventListener("keydown", function (event) {
   if (event.key === "Backspace" || event.key === "Delete") {
-    text.delete(1).flush();
+    text.delete(1).flush(() => {});
   }
 });
 
@@ -173,7 +173,7 @@ function displayLetter(letter) {
   }
 
   skippedLastLetter = false;
-  text.type(letter).flush();
+  text.type(letter).flush(() => {}); // TypeIt 8.8 calls the flush callback without a null check
 }
 
 // Resize video to be full width or full height depending on aspect ratio
