@@ -1,4 +1,4 @@
-FROM node:26.13.1-slim AS vendor
+FROM node:26.15.1-slim AS vendor
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund && npm run vendor
